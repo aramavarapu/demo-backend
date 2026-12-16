@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CandidateRepository extends JpaRepository<Candidate, Long> {
-    // No custom queries yet
+    boolean existsByEmailIgnoreCase(String email);
 }

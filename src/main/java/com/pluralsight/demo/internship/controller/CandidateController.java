@@ -1,8 +1,8 @@
 package com.pluralsight.demo.internship.controller;
-
+import com.pluralsight.demo.internship.exception.DuplicateEmailException;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.service.CandidateService;
-import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,13 +31,6 @@ public class CandidateController {
         return ResponseEntity.ok(candidate);
     }
 
-    @PostMapping
-    public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
-        // Same flaw: returns 200 instead of 201
-        Candidate created = candidateService.createCandidate(candidate);
-        return ResponseEntity.ok(created);
-    }
-
     @PutMapping("/{id}")
     public ResponseEntity<Candidate> updateCandidate(
             @PathVariable Long id,
@@ -50,5 +43,15 @@ public class CandidateController {
     public ResponseEntity<Void> deleteCandidate(@PathVariable Long id) {
         candidateService.deleteCandidate(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping
+    public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
+        try {
+            Candidate savedCandidate = candidateService.createCandidate(candidate);
+            return ResponseEntity.status(HttpStatus.CREATED).body(savedCandidate);
+        } catch (DuplicateEmailException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
     }
 }

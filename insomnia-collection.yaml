@@ -1,0 +1,186 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: demo-backend
+meta:
+  id: wrk_3c37b8a5b84c49e8953ea843643e4841
+  created: 1797454764618
+  modified: 1797454764618
+  description: ""
+collection:
+  - url: http://localhost:8080/api/candidates
+    name: Get all candidates
+    meta:
+      id: req_5a56186267d94bcbaba434229435dac0
+      created: 1797455290330
+      modified: 1797455312031
+      isPrivate: false
+      description: ""
+      sortKey: -1797455290330
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Create test candidate
+    meta:
+      id: req_2c6b540524cc4b328596fa44bcb39951
+      created: 1797455365442
+      modified: 1797455416848
+      isPrivate: false
+      description: ""
+      sortKey: -1797455365442
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Test Person",
+          "email": "test@example.com",
+          "fieldOfStudy": "Biology"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Create duplicate candidate
+    meta:
+      id: req_be594c2821394da4ae15a5639b2ba6c7
+      created: 1797455431898
+      modified: 1797455475627
+      isPrivate: false
+      description: ""
+      sortKey: -1797455431898
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Test Person",
+          "email": "test@example.com",
+          "fieldOfStudy": "Biology"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Create duplicate candidate (uppercase email)
+    meta:
+      id: req_8daaad1d469e4923afad5fc95d0b71eb
+      created: 1797455478411
+      modified: 1797455523377
+      isPrivate: false
+      description: ""
+      sortKey: -1797455478411
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Test Person",
+          "email": "TEST@EXAMPLE.COM",
+          "fieldOfStudy": "Biology"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Create candidate with same email
+    meta:
+      id: req_acfe6f7f435847c3b9bc2d9e3415f08f
+      created: 1797455525608
+      modified: 1797456506999
+      isPrivate: false
+      description: ""
+      sortKey: -1797455525608
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "name": "Another Person",
+          "email": "jan@example.com",
+          "fieldOfStudy": "Computer Science"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Verify all candidates
+    meta:
+      id: req_f16d1f47a80b4da5b5b1ced9f66e0cf1
+      created: 1797455779883
+      modified: 1797456704836
+      isPrivate: false
+      description: ""
+      sortKey: -1797455779883
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/4
+    name: Delete test candidates
+    meta:
+      id: req_89e42744eb1c4fcda5dcf77c0baf4844
+      created: 1797456714109
+      modified: 1797456783327
+      isPrivate: false
+      description: ""
+      sortKey: -1797456714110
+    method: DELETE
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_3cc7badafb41d9360d591b293a063a9cf091c8fd
+    created: 1797454764624
+    modified: 1797454764624
+    isPrivate: false
