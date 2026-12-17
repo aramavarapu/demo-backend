@@ -3,8 +3,8 @@ import com.pluralsight.demo.internship.exception.DuplicateEmailException;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CandidateService {
@@ -17,6 +17,14 @@ public class CandidateService {
 
     public List<Candidate> getAllCandidates() {
         return candidateRepository.findAll();
+    }
+
+    public List<Candidate> searchCandidatesByName(String name) {
+        return candidateRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public Optional<Candidate> searchCandidateByEmail(String email) {
+        return candidateRepository.findByEmailIgnoreCase(email);
     }
 
     public Candidate getCandidateById(Long id) {
@@ -43,4 +51,5 @@ public class CandidateService {
         }
         return candidateRepository.save(candidate);
     }
+
 }

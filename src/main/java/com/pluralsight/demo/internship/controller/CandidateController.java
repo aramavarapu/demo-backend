@@ -5,7 +5,7 @@ import com.pluralsight.demo.internship.service.CandidateService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import java.util.Optional;
 import java.util.List;
 
 @RestController
@@ -53,5 +53,19 @@ public class CandidateController {
         } catch (DuplicateEmailException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
+    }
+
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<List<Candidate>> searchCandidatesByName(@PathVariable String name) {
+        List<Candidate> candidates = candidateService.searchCandidatesByName(name);
+        return ResponseEntity.ok(candidates);
+    }
+
+    @GetMapping("/search/email/{email}")
+    public ResponseEntity<Candidate> searchCandidateByEmail(@PathVariable String email) {
+        Optional<Candidate> candidate = candidateService.searchCandidateByEmail(email);
+
+        return candidate.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

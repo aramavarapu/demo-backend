@@ -177,6 +177,150 @@ collection:
         send: true
         store: true
       rebuildPath: true
+  - url: http://localhost:8080/api/candidates/search/name/jan
+    name: Search by name lowercase
+    meta:
+      id: req_35bd97a1b7ba477994918f48de785e5a
+      created: 1797458429455
+      modified: 1797458561021
+      isPrivate: false
+      description: ""
+      sortKey: -1797458429455
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/search/name/JAN
+    name: Search by name uppercase
+    meta:
+      id: req_70b4f052429140798012fd601d66ecd1
+      created: 1797458569895
+      modified: 1797458826874
+      isPrivate: false
+      description: ""
+      sortKey: -1797458569895
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/search/name/van
+    name: Search by name partial name
+    meta:
+      id: req_45b5ea22325a4c4388da2331e04a93d7
+      created: 1797458600189
+      modified: 1797458624666
+      isPrivate: false
+      description: ""
+      sortKey: -1797458600189
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/search/name/zzz
+    name: Search by name no results
+    meta:
+      id: req_380c69c862d74c2a951de46ffa141cd3
+      created: 1797458688467
+      modified: 1797458717226
+      isPrivate: false
+      description: ""
+      sortKey: -1797458688467
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates
+    name: Get all candidates
+    meta:
+      id: req_d8b152d1fd6f40ba9c179b5139ab344d
+      created: 1797458724720
+      modified: 1797458790790
+      isPrivate: false
+      description: ""
+      sortKey: -1797458724720
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/1
+    name: Get candidate by ID
+    meta:
+      id: req_e496c2f502994685acf81bf15a582f9a
+      created: 1797458793818
+      modified: 1797458807293
+      isPrivate: false
+      description: ""
+      sortKey: -1797458793818
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/search/email/jan@example.com
+    name: Search by email
+    meta:
+      id: req_88d1206f81d344228a4d5e40aa5f8ab8
+      created: 1797458830319
+      modified: 1797458851167
+      isPrivate: false
+      description: ""
+      sortKey: -1797458830319
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:8080/api/candidates/search/email/notfound@example.com
+    name: Search by email that doesn't exist
+    meta:
+      id: req_92e53307c0114a47ac0bc24c307bc7bc
+      created: 1797458874892
+      modified: 1797458884270
+      isPrivate: false
+      description: ""
+      sortKey: -1797458874892
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
 environments:
   name: Base Environment
   meta:
